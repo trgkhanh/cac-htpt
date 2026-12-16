@@ -29,6 +29,11 @@ build department dms/department-service:2.0 services/department-service/Dockerfi
 build search     dms/search-engine-service:2.0 services/search-engine-service/Dockerfile
 build content    dms/content-worker:2.0 services/content-worker/Dockerfile
 build patroni    dms/patroni:16-4.0.6 infrastructure/patroni/Dockerfile
+# stack-core.yml (service failback) và lib/canh-mo-rong.sh dùng tag -r2: cùng Dockerfile, chỉ gắn thêm tag (không build lại)
+if [ -z "$ONLY" ] || [ "$ONLY" = patroni ]; then
+  docker tag "$REG/dms/patroni:16-4.0.6" "$REG/dms/patroni:16-4.0.6-r2"
+  docker push "$REG/dms/patroni:16-4.0.6-r2"
+fi
 build tools      dms/central-ha-tools:1.0 infrastructure/patroni/Dockerfile.tools
 build keepalived dms/keepalived:2 infrastructure/keepalived/Dockerfile
 build gateway    dms/gateway:2.0 infrastructure/nginx/Dockerfile.gateway
